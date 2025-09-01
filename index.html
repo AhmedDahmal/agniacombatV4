@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>АгнияКомбат27</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        /* Стили для темы */
+        body.theme-dark {
+            background: linear-gradient(135deg, #232526 0%, #414345 100%);
+        }
+        body.theme-pink {
+            background: linear-gradient(135deg, #f857a6 0%, #ff5858 100%);
+        }
+        body.theme-gold {
+            background: linear-gradient(135deg, #ffd700 0%, #daa520 100%);
+        }
+        body.theme-rainbow {
+            background: linear-gradient(135deg, #ff0000 0%, #ff9900 13%, #ffff00 25%, #00ff00 38%, #0000ff 50%, #4b0082 63%, #8b00ff 75%, #ff00ff 88%, #ff0000 100%);
+            background-size: 1000% 1000%;
+            animation: rainbow 30s ease infinite;
+        }
+        @keyframes rainbow {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+        body.theme-dark .click-button {
+            background: linear-gradient(145deg, #4ecdc4, #556270);
+        }
+        body.theme-pink .click-button {
+            background: linear-gradient(145deg, #fd746c, #ff9068);
+        }
+        body.theme-gold .click-button {
+            background: linear-gradient(145deg, #ffd700, #ff8c00);
+        }
+
+        /* Контейнеры и общие элементы */
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(0deg);
+            z-index: -1;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Заголовок и текст */
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+            animation: titleGlow 2s infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4), 0 0 0 rgba(255, 255, 255, 0.5);
+            }
+            100% {
+                text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 255, 255, 0.8);
+            }
+        }
+
+        .counter {
+            font-size: 3rem;
+            color: white;
+            margin: 30px 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .message {
+            font-size: 1.4rem;
+            margin: 20px 0;
+            min-height: 40px;
+            color: #ffeb3b;
+            text-shadow: 0 0 5px rgba(255, 235, 59, 0.7);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        /* Кнопки */
+        .click-button {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ff6b6b, #ff8e8e);
+            border: none;
+            color: white;
+            font-size: 1.6rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.5);
+            position: relative;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .click-button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.7);
+        }
+
+        .click-button:active {
+            transform: scale(0.95);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .click-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .click-button:hover::before {
+            opacity: 1;
+        }
+
+        .action-button {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 12px 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            margin: 5px;
+        }
+
+        .action-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Статистика */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Анимации */
+        .pulse {
+            animation: pulse 0.6s ease-out;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+            }
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 15px 30px rgba(255, 107, 107, 0.6);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+            }
+        }
+
+        .floating {
+            position: absolute;
+            animation: float 3s ease-in-out forwards;
+            font-weight: bold;
+            pointer-events: none;
+            z-index: 100;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Достижения */
+        .achievement {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 215, 0, 0.9);
+            color: #333;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1000;
+        }
+
+        .achievement.show {
+            opacity: 1;
+        }
+
+        .achievement-list {
+            margin-top: 20px;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .achievement-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+            width: 50px;
+            text-align: center;
+        }
+
+        .achievement-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .achievement-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .achievement-desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .achievement-locked {
+            opacity: 0.5;
+        }
+
+        /* Магазин */
+        .shop-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .shop-category {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 8px 15px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 5px 10px;
+        }
+
+        .shop-category.active {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .shop-items {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .shop-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .shop-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .shop-item-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .shop-item-price {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 5px 10px;
+            font-size: 0.9rem;
+        }
+
+        .shop-item-desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .shop-item-button {
+            width: 100%;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .shop-item-button:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .shop-item-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Настройки */
+        .settings-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .settings-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .settings-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: rotate(45deg);
+        }
+
+        .settings-group {
+            margin-bottom: 20px;
+        }
+
+        .settings-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .settings-slider {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        /* Прогресс бар */
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #ff6b6b, #ff8e8e);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Частицы */
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Кнопка активации звука */
+        .sound-activator {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .sound-activator:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Уведомление о покупке */
+        .purchase-notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 2000;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+            border: 2px solid gold;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .purchase-notification.show {
+            opacity: 1;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            .title {
+                font-size: 2.5rem;
+            }
+
+            .counter {
+                font-size: 2.5rem;
+            }
+
+            .click-button {
+                width: 140px;
+                height: 140px;
+                font-size: 1.4rem;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .message {
+                font-size: 1.2rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .action-button {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .sound-activator {
+                top: 10px;
+                left: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Кнопка активации звука -->
+    <div class="sound-activator" id="soundActivator">
+        <i class="fas fa-volume-mute"></i>
+    </div>
+
+    <!-- Уведомление о покупке -->
+    <div class="purchase-notification" id="purchaseNotification">
+        <h3 id="notificationTitle">Уже куплено!</h3>
+        <p id="notificationText">Этот предмет уже есть в вашей коллекции.</p>
+    </div>
+
+    <!-- Основной контейнер игры -->
+    <div class="container" id="gameContainer">
+        <div class="settings-panel">
+            <div class="settings-btn" id="settingsBtn">
+                <i class="fas fa-cog"></i>
+            </div>
+        </div>
+
+        <h1 class="title">Агния27</h1>
+        <div class="counter" id="counter">0</div>
+        <button class="click-button" id="clickButton">КЛИК</button>
+        <div class="message" id="message">Нажми на кнопку!</div>
+
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="clicksPerSecond">0</div>
+                <div class="stat-label">Кликов/сек</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="maxCPS">0</div>
+                <div class="stat-label">Макс. CPS</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="totalClicks">0</div>
+                <div class="stat-label">Всего кликов</div>
+            </div>
+        </div>
+
+        <div>
+            <button class="action-button" id="shopButton"><i class="fas fa-store"></i> Магазин</button>
+            <button class="action-button" id="achievementsButton"><i class="fas fa-trophy"></i> Достижения</button>
+        </div>
+
+        <div class="theme-selector">
+            <button class="action-button" data-theme="default">Стандартная</button>
+            <button class="action-button" data-theme="dark">Темная</button>
+            <button class="action-button" data-theme="pink">Розовая</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно магазина -->
+    <div class="modal" id="shopModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeShop">&times;</button>
+            <h2>Магазин улучшений</h2>
+            <div class="shop-categories">
+                <div class="shop-category active" data-category="click">Улучшения клика</div>
+                <div class="shop-category" data-category="auto">Автокликеры</div>
+                <div class="shop-category" data-category="boost">Бусты</div>
+                <div class="shop-category" data-category="cosmetic">Косметика</div>
+            </div>
+            <div class="shop-items" id="shopItems">
+                <!-- Товары будут добавляться через JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно достижений -->
+    <div class="modal" id="achievementsModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeAchievements">&times;</button>
+            <h2>Достижения</h2>
+            <div class="achievement-list" id="achievementList">
+                <!-- Достижения будут добавляться через JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно настроек -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeSettings">&times;</button>
+            <h2>Настройки</h2>
+            
+            <div class="settings-group">
+                <label class="settings-label">Громкость музыки</label>
+                <input type="range" class="settings-slider" id="musicVolume" min="0" max="100" value="50">
+                <div class="settings-value" id="musicVolumeValue">50%</div>
+            </div>
+            
+            <div class="settings-group">
+                <label class="settings-label">Громкость эффектов</label>
+                <input type="range" class="settings-slider" id="sfxVolume" min="0" max="100" value="70">
+                <div class="settings-value" id="sfxVolumeValue">70%</div>
+            </div>
+            
+            <div class="settings-group">
+                <button class="action-button" id="toggleMusic">Выключить музыку</button>
+                <button class="action-button" id="toggleSfx">Выключить эффекты</button>
+            </div>
+
+            <div class="settings-group">
+                <button class="action-button" id="exportSave">Экспорт сохранения</button>
+                <button class="action-button" id="importSave">Импорт сохранения</button>
+            </div>
+
+            <div class="settings-group">
+                <button class="action-button" id="resetGame">Сбросить игру</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомление о достижении -->
+    <div class="achievement" id="achievement">Достижение разблокировано!</div>
+
+    <!-- Аудио элементы -->
+    <audio id="backgroundMusic" loop>
+        <source src="sounds/background.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="clickSound">
+        <source src="sounds/click.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="upgradeSound">
+        <source src="sounds/upgrade.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="achievementSound">
+        <source src="sounds/achievement.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="errorSound">
+        <source src="sounds/error.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ===== ОСНОВНЫЕ ПЕРЕМЕННЫЕ ИГРЫ =====
+        let count = 0;
+        let totalClicks = 0;
+        let clicksInLastSecond = 0;
+        let maxCPS = 0;
+        let clickPower = 1;
+        let multiplier = 1;
+        let autoClickerLevel = 0;
+        let autoClickerInterval;
+        let cpsInterval;
+        let musicVolume = 0.5;
+        let sfxVolume = 0.7;
+        let musicEnabled = true;
+        let sfxEnabled = true;
+        let soundActivated = false;
+
+        // Элементы DOM
+        const counterElement = document.getElementById('counter');
+        const clickButton = document.getElementById('clickButton');
+        const messageElement = document.getElementById('message');
+        const cpsElement = document.getElementById('clicksPerSecond');
+        const maxCPSElement = document.getElementById('maxCPS');
+        const totalClicksElement = document.getElementById('totalClicks');
+        const achievementElement = document.getElementById('achievement');
+        const progressElement = document.getElementById('progress');
+        const themeButtons = document.querySelectorAll('.theme-btn');
+        const gameContainer = document.getElementById('gameContainer');
+        const shopButton = document.getElementById('shopButton');
+        const shopModal = document.getElementById('shopModal');
+        const closeShop = document.getElementById('closeShop');
+        const shopItems = document.getElementById('shopItems');
+        const achievementsButton = document.getElementById('achievementsButton');
+        const achievementsModal = document.getElementById('achievementsModal');
+        const closeAchievements = document.getElementById('closeAchievements');
+        const achievementList = document.getElementById('achievementList');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const settingsModal = document.getElementById('settingsModal');
+        const closeSettings = document.getElementById('closeSettings');
+        const musicVolumeSlider = document.getElementById('musicVolume');
+        const musicVolumeValue = document.getElementById('musicVolumeValue');
+        const sfxVolumeSlider = document.getElementById('sfxVolume');
+        const sfxVolumeValue = document.getElementById('sfxVolumeValue');
+        const toggleMusicBtn = document.getElementById('toggleMusic');
+        const toggleSfxBtn = document.getElementById('toggleSfx');
+        const exportSaveBtn = document.getElementById('exportSave');
+        const importSaveBtn = document.getElementById('importSave');
+        const resetGameBtn = document.getElementById('resetGame');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const clickSound = document.getElementById('clickSound');
+        const upgradeSound = document.getElementById('upgradeSound');
+        const achievementSound = document.getElementById('achievementSound');
+        const errorSound = document.getElementById('errorSound');
+        const soundActivator = document.getElementById('soundActivator');
+        const purchaseNotification = document.getElementById('purchaseNotification');
+        const notificationTitle = document.getElementById('notificationTitle');
+        const notificationText = document.getElementById('notificationText');
+
+        // Сообщения, которые будут появляться при клике
+        const messages = ["Агния", "27", "Агния27", "Агния, Агния!", "27 Агния", "Агния 27 27", "27 27 27!"];
+
+        // Система достижений
+        const achievements = [
+            { id: 'first_27', count: 27, title: 'Первые 27 кликов!', desc: 'Наберите 27 кликов', icon: '🥇', unlocked: false },
+            { id: 'hundred', count: 100, title: '100 кликов!', desc: 'Наберите 100 кликов', icon: '🏆', unlocked: false },
+            { id: 'five_hundred', count: 500, title: '500 кликов! Мастер клика!', desc: 'Наберите 500 кликов', icon: '👑', unlocked: false },
+            { id: 'thousand', count: 1000, title: '1000 кликов! Легенда!', desc: 'Наберите 1000 кликов', icon: '🔥', unlocked: false },
+            { id: 'five_thousand', count: 5000, title: '5000 кликов! Невероятно!', desc: 'Наберите 5000 кликов', icon: '💎', unlocked: false },
+            { id: 'ten_thousand', count: 10000, title: '10 000 кликов! Фанат!', desc: 'Наберите 10 000 кликов', icon: '🤯', unlocked: false },
+            { id: 'fifty_thousand', count: 50000, title: '50 000 кликов! Монстр!', desc: 'Наберите 50 000 кликов', icon: '👾', unlocked: false },
+            { id: 'hundred_thousand', count: 100000, title: '100 000 кликов! Машина!', desc: 'Наберите 100 000 кликов', icon: '🤖', unlocked: false },
+            { id: 'five_hundred_thousand', count: 500000, title: '500 000 кликов! Бог кликов!', desc: 'Наберите 500 000 кликов', icon: '😇', unlocked: false },
+            { id: 'million', count: 1000000, title: '1 000 000 кликов! Абсолют!', desc: 'Наберите 1 000 000 кликов', icon: '🌌', unlocked: false },
+            { id: 'five_million', count: 5000000, title: '5 000 000 кликов! Безумец!', desc: 'Наберите 5 000 000 кликов', icon: '🎭', unlocked: false },
+            { id: 'ten_million', count: 10000000, title: '10 000 000 кликов! Титан!', desc: 'Наберите 10 000 000 кликов', icon: '🗿', unlocked: false },
+            { id: 'twenty_seven_million', count: 27000000, title: '27 000 000 кликов! АгнияКомбат27!', desc: 'Наберите 27 000 000 кликов', icon: '🎖️', unlocked: false },
+            { id: 'speed_5', cps: 5, title: 'Скорость 5 кликов/сек!', desc: 'Достигните скорости 5 кликов в секунду', icon: '⚡', unlocked: false },
+            { id: 'speed_10', cps: 10, title: 'Невероятная скорость 10 кликов/сек!', desc: 'Достигните скорости 10 кликов в секунду', icon: '🚀', unlocked: false },
+            { id: 'speed_20', cps: 20, title: 'Сверхзвуковая скорость 20 кликов/сек!', desc: 'Достигните скорости 20 кликов в секунду', icon: '🌪️', unlocked: false },
+            { id: 'speed_50', cps: 50, title: 'Безумная скорость 50 кликов/сек!', desc: 'Достигните скорости 50 кликов в секунду', icon: '💫', unlocked: false },
+            { id: 'first_upgrade', upgrade: true, title: 'Первое улучшение!', desc: 'Купите первое улучшение', icon: '⭐', unlocked: false },
+            { id: 'auto_clicker', auto: true, title: 'Автоматизация!', desc: 'Купите первый автокликер', icon: '🤖', unlocked: false },
+            { id: 'all_upgrades', all: true, title: 'Всё и сразу!', desc: 'Купите все улучшения', icon: '🎯', unlocked: false }
+        ];
+
+        // Система улучшений магазина
+        const upgrades = [
+            // Улучшения клика
+            { id: 'click_power_1', name: 'Усилитель клика I', category: 'click', basePrice: 15, 
+              desc: 'Увеличивает силу клика на +1', maxLevel: 10, effect: () => { clickPower += 1; } },
+            { id: 'click_power_2', name: 'Усилитель клика II', category: 'click', basePrice: 100, 
+              desc: 'Увеличивает силу клика на +2', maxLevel: 10, effect: () => { clickPower += 2; } },
+            { id: 'click_power_3', name: 'Усилитель клика III', category: 'click', basePrice: 1000, 
+              desc: 'Увеличивает силу клика на +5', maxLevel: 10, effect: () => { clickPower += 5; } },
+            { id: 'click_power_4', name: 'Усилитель клика IV', category: 'click', basePrice: 10000, 
+              desc: 'Увеличивает силу клика на +10', maxLevel: 10, effect: () => { clickPower += 10; } },
+            { id: 'click_power_5', name: 'Усилитель клика V', category: 'click', basePrice: 100000, 
+              desc: 'Увеличивает силу клика на +25', maxLevel: 10, effect: () => { clickPower += 25; } },
+            { id: 'click_power_6', name: 'Усилитель клика VI', category: 'click', basePrice: 1000000, 
+              desc: 'Увеличивает силу клика на +50', maxLevel: 10, effect: () => { clickPower += 50; } },
+            { id: 'click_power_7', name: 'Усилитель клика VII', category: 'click', basePrice: 5000000, 
+              desc: 'Увеличивает силу клика на +100', maxLevel: 10, effect: () => { clickPower += 100; } },
+            { id: 'click_power_8', name: 'Усилитель клика VIII', category: 'click', basePrice: 10000000, 
+              desc: 'Увеличивает силу клика на +200', maxLevel: 10, effect: () => { clickPower += 200; } },
+            { id: 'click_power_9', name: 'Усилитель клика IX', category: 'click', basePrice: 50000000, 
+              desc: 'Увеличивает силу клика на +500', maxLevel: 10, effect: () => { clickPower += 500; } },
+            { id: 'click_power_10', name: 'Усилитель клика X', category: 'click', basePrice: 100000000, 
+              desc: 'Увеличивает силу клика на +1000', maxLevel: 10, effect: () => { clickPower += 1000; } },
+            
+            // Автокликеры
+            { id: 'auto_clicker_1', name: 'Автокликер I', category: 'auto', basePrice: 50, 
+              desc: 'Автоматически кликает 1 раз в секунду', maxLevel: 10, effect: () => { autoClickerLevel += 1; } },
+            { id: 'auto_clicker_2', name: 'Автокликер II', category: 'auto', basePrice: 500, 
+              desc: 'Автоматически кликает 2 раза в секунду', maxLevel: 10, effect: () => { autoClickerLevel += 2; } },
+            { id: 'auto_clicker_3', name: 'Автокликер III', category: 'auto', basePrice: 5000, 
+              desc: 'Автоматически кликает 5 раз в секунду', maxLevel: 10, effect: () => { autoClickerLevel += 5; } },
+            { id: 'auto_clicker_4', name: 'Автокликер IV', category: 'auto', basePrice: 50000, 
+              desc: 'Автоматически кликает 10 раз в секунду', maxLevel: 10, effect: () => { autoClickerLevel += 10; } },
+            { id: 'auto_clicker_5', name: 'Автокликер V', category: 'auto', basePrice: 500000, 
+              desc: 'Автоматически кликает 20 раз в секунду', maxLevel: 10, effect: () => { autoClickerLevel += 20; } },
+            { id: 'auto_clicker_6', name: 'Автокликер VI', category: 'auto', basePrice: 5000000, 
+              desc: 'Автоматически кликает 50 раз в секунду', maxLevel: 10, effect: () => { autoClickerLevel += 50; } },
+            { id: 'auto_clicker_7', name: 'Автокликер VII', category: 'auto', basePrice: 50000000, 
+              desc: 'Автоматически кликает 100 раз в секунду', maxLevel: 10, effect: () => { autoClickerLevel += 100; } },
+            { id: 'auto_clicker_8', name: 'Автокликер VIII', category: 'auto', basePrice: 500000000, 
+              desc: 'Автоматически кликает 200 раз в секунду', maxLevel: 10, effect: () => { autoClickerLevel += 200; } },
+            { id: 'auto_clicker_9', name: 'Автокликер IX', category: 'auto', basePrice: 5000000000, 
+              desc: 'Автоматически кликает 500 раз в секунду', maxLevel: 10, effect: () => { autoClickerLevel += 500; } },
+            { id: 'auto_clicker_10', name: 'Автокликер X', category: 'auto', basePrice: 50000000000, 
+              desc: 'Автоматически кликает 1000 раз в секунду', maxLevel: 10, effect: () => { autoClickerLevel += 1000; } },
+            
+            // Бусты
+            { id: 'multiplier_2x', name: 'Множитель x2', category: 'boost', basePrice: 200, 
+              desc: 'Удваивает количество кликов на 30 секунд', maxLevel: 1, effect: () => { activateMultiplier(2, 30); } },
+            { id: 'multiplier_5x', name: 'Множитель x5', category: 'boost', basePrice: 1000, 
+              desc: 'Увеличивает клики в 5 раз на 20 секунд', maxLevel: 1, effect: () => { activateMultiplier(5, 20); } },
+            { id: 'multiplier_10x', name: 'Множитель x10', category: 'boost', basePrice: 5000, 
+              desc: 'Увеличивает клики в 10 раз на 15 секунд', maxLevel: 1, effect: () => { activateMultiplier(10, 15); } },
+            
+            // Косметика
+            { id: 'theme_dark', name: 'Темная тема', category: 'cosmetic', basePrice: 500, 
+              desc: 'Разблокирует темную тему оформления', maxLevel: 1, effect: () => { unlockTheme('dark'); } },
+            { id: 'theme_pink', name: 'Розовая тема', category: 'cosmetic', basePrice: 1000, 
+              desc: 'Разблокирует розовую тему оформления', maxLevel: 1, effect: () => { unlockTheme('pink'); } },
+            { id: 'theme_gold', name: 'Золотая тема', category: 'cosmetic', basePrice: 5000, 
+              desc: 'Разблокирует золотую тему оформления', maxLevel: 1, effect: () => { unlockTheme('gold'); } },
+            { id: 'theme_rainbow', name: 'Радужная тема', category: 'cosmetic', basePrice: 10000, 
+              desc: 'Разблокирует радужную тему оформления', maxLevel: 1, effect: () => { unlockTheme('rainbow'); } }
+        ];
+
+        // Купленные улучшения
+        const purchasedUpgrades = {};
+
+        // Разблокированные темы
+        const unlockedThemes = ['default'];
+
+        // ===== ИНИЦИАЛИЗАЦИЯ ИГРЫ =====
+        function initGame() {
+            loadGame();
+            setupEventListeners();
+            startIntervals();
+            updateUI();
+            renderShopItems('click');
+            renderAchievements();
+        }
+
+        // ===== ОБРАБОТЧИКИ СОБЫТИЙ =====
+        function setupEventListeners() {
+            // Основной клик
+            clickButton.addEventListener('click', handleClick);
+            
+            // Модальные окна
+            shopButton.addEventListener('click', () => toggleModal(shopModal));
+            closeShop.addEventListener('click', () => toggleModal(shopModal));
+            achievementsButton.addEventListener('click', () => toggleModal(achievementsModal));
+            closeAchievements.addEventListener('click', () => toggleModal(achievementsModal));
+            settingsBtn.addEventListener('click', () => toggleModal(settingsModal));
+            closeSettings.addEventListener('click', () => toggleModal(settingsModal));
+            
+            // Категории магазина
+            document.querySelectorAll('.shop-category').forEach(category => {
+                category.addEventListener('click', () => {
+                    document.querySelectorAll('.shop-category').forEach(c => c.classList.remove('active'));
+                    category.classList.add('active');
+                    renderShopItems(category.dataset.category);
+                });
+            });
+            
+            // Настройки звука
+            musicVolumeSlider.addEventListener('input', () => {
+                musicVolume = musicVolumeSlider.value / 100;
+                musicVolumeValue.textContent = `${musicVolumeSlider.value}%`;
+                backgroundMusic.volume = musicVolume;
+                saveGame();
+            });
+            
+            sfxVolumeSlider.addEventListener('input', () => {
+                sfxVolume = sfxVolumeSlider.value / 100;
+                sfxVolumeValue.textContent = `${sfxVolumeSlider.value}%`;
+                clickSound.volume = sfxVolume;
+                upgradeSound.volume = sfxVolume;
+                achievementSound.volume = sfxVolume;
+                errorSound.volume = sfxVolume;
+                saveGame();
+            });
+            
+            toggleMusicBtn.addEventListener('click', () => {
+                musicEnabled = !musicEnabled;
+                toggleMusicBtn.textContent = musicEnabled ? 'Выключить музыку' : 'Включить музыку';
+                backgroundMusic.muted = !musicEnabled;
+                saveGame();
+            });
+            
+            toggleSfxBtn.addEventListener('click', () => {
+                sfxEnabled = !sfxEnabled;
+                toggleSfxBtn.textContent = sfxEnabled ? 'Выключить эффекты' : 'Включить эффекты';
+                clickSound.muted = !sfxEnabled;
+                upgradeSound.muted = !sfxEnabled;
+                achievementSound.muted = !sfxEnabled;
+                errorSound.muted = !sfxEnabled;
+                saveGame();
+            });
+            
+            // Управление сохранениями
+            exportSaveBtn.addEventListener('click', exportSave);
+            importSaveBtn.addEventListener('click', importSave);
+            resetGameBtn.addEventListener('click', resetGame);
+            
+            // Активатор звука
+            soundActivator.addEventListener('click', activateSound);
+            
+            // Смена темы
+            document.querySelectorAll('.action-button[data-theme]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const theme = button.dataset.theme;
+                    if (unlockedThemes.includes(theme)) {
+                        document.body.className = '';
+                        if (theme !== 'default') {
+                            document.body.classList.add(`theme-${theme}`);
+                        }
+                        saveGame();
+                    } else {
+                        showNotification('Тема не разблокирована', 'Купите эту тему в магазине');
+                        playSound(errorSound);
+                    }
+                });
+            });
+            
+            // Закрытие модальных окон по клику вне области
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        toggleModal(modal);
+                    }
+                });
+            });
+        }
+
+        // ===== ОСНОВНАЯ ЛОГИКА ИГРЫ =====
+        function handleClick() {
+            // Увеличиваем счетчик
+            const addedCount = clickPower * multiplier;
+            count += addedCount;
+            totalClicks += 1;
+            clicksInLastSecond += 1;
+            
+            // Обновляем интерфейс
+            updateUI();
+            
+            // Создаем партиклы
+            createParticles(5);
+            
+            // Создаем всплывающий текст
+            createFloatingText(`+${addedCount}`);
+            
+            // Показываем случайное сообщение
+            showRandomMessage();
+            
+            // Проверяем достижения
+            checkAchievements();
+            
+            // Проигрываем звук
+            playSound(clickSound);
+            
+            // Сохраняем игру
+            saveGame();
+        }
+
+        function startIntervals() {
+            // Интервал для подсчета кликов в секунду
+            cpsInterval = setInterval(() => {
+                if (clicksInLastSecond > maxCPS) {
+                    maxCPS = clicksInLastSecond;
+                }
+                cpsElement.textContent = clicksInLastSecond;
+                maxCPSElement.textContent = maxCPS;
+                clicksInLastSecond = 0;
+                checkAchievements();
+                saveGame();
+            }, 1000);
+            
+            // Интервал для автокликера
+            autoClickerInterval = setInterval(() => {
+                if (autoClickerLevel > 0) {
+                    count += autoClickerLevel * multiplier;
+                    totalClicks += autoClickerLevel;
+                    updateUI();
+                    createParticles(2);
+                    saveGame();
+                }
+            }, 1000);
+        }
+
+        function activateMultiplier(value, duration) {
+            const oldMultiplier = multiplier;
+            multiplier = value;
+            
+            // Визуальный эффект
+            messageElement.textContent = `x${value} множитель активирован!`;
+            messageElement.style.color = '#ffeb3b';
+            messageElement.style.textShadow = '0 0 10px #ffeb3b';
+            
+            // Воспроизводим звук
+            playSound(upgradeSound);
+            
+            // Возвращаем обычный множитель через duration секунд
+            setTimeout(() => {
+                multiplier = oldMultiplier;
+                messageElement.textContent = 'Множитель деактивирован';
+                setTimeout(() => {
+                    messageElement.textContent = '';
+                    messageElement.style.color = '';
+                    messageElement.style.textShadow = '';
+                }, 2000);
+            }, duration * 1000);
+        }
+
+        // ===== СИСТЕМА ДОСТИЖЕНИЙ =====
+        function checkAchievements() {
+            achievements.forEach(achievement => {
+                if (!achievement.unlocked) {
+                    let unlocked = false;
+                    
+                    if (achievement.count !== undefined && count >= achievement.count) {
+                        unlocked = true;
+                    }
+                    
+                    if (achievement.cps !== undefined && maxCPS >= achievement.cps) {
+                        unlocked = true;
+                    }
+                    
+                    if (achievement.upgrade !== undefined && Object.keys(purchasedUpgrades).length > 0) {
+                        unlocked = true;
+                    }
+                    
+                    if (achievement.auto !== undefined && autoClickerLevel > 0) {
+                        unlocked = true;
+                    }
+                    
+                    if (achievement.all !== undefined && Object.keys(purchasedUpgrades).length === upgrades.filter(u => u.maxLevel === 1).length) {
+                        unlocked = true;
+                    }
+                    
+                    if (unlocked) {
+                        unlockAchievement(achievement.id);
+                    }
+                }
+            });
+        }
+
+        function unlockAchievement(achievementId) {
+            const achievement = achievements.find(a => a.id === achievementId);
+            if (achievement && !achievement.unlocked) {
+                achievement.unlocked = true;
+                
+                // Показываем уведомление
+                achievementElement.textContent = achievement.title;
+                achievementElement.classList.add('show');
+                
+                // Воспроизводим звук
+                playSound(achievementSound);
+                
+                // Обновляем список достижений
+                renderAchievements();
+                
+                // Сохраняем игру
+                saveGame();
+                
+                // Скрываем уведомление через 3 секунды
+                setTimeout(() => {
+                    achievementElement.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        function renderAchievements() {
+            achievementList.innerHTML = '';
+            achievements.forEach(achievement => {
+                const achievementElement = document.createElement('div');
+                achievementElement.className = `achievement-item ${achievement.unlocked ? '' : 'achievement-locked'}`;
+                
+                achievementElement.innerHTML = `
+                    <div class="achievement-icon">${achievement.icon}</div>
+                    <div class="achievement-info">
+                        <div class="achievement-title">${achievement.title}</div>
+                        <div class="achievement-desc">${achievement.desc}</div>
+                    </div>
+                `;
+                
+                achievementList.appendChild(achievementElement);
+            });
+        }
+
+        // ===== МАГАЗИН И УЛУЧШЕНИЯ =====
+        function renderShopItems(category) {
+            shopItems.innerHTML = '';
+
+            upgrades
+                .filter(upgrade => upgrade.category === category)
+                .forEach(upgrade => {
+                    const level = purchasedUpgrades[upgrade.id] || 0;
+                    const canBuy = level < upgrade.maxLevel;
+                    const price = calculatePrice(upgrade.basePrice, level);
+                    const hasEnoughMoney = count >= price;
+
+                    const shopItem = document.createElement('div');
+                    shopItem.className = 'shop-item';
+
+                    shopItem.innerHTML = `
+                        <div class="shop-item-header">
+                            <div class="shop-item-title">${upgrade.name} ${level > 0 ? `(Ур. ${level}/${upgrade.maxLevel})` : ''}</div>
+                            <div class="shop-item-price">${formatNumber(price)}</div>
+                        </div>
+                        <div class="shop-item-desc">${upgrade.desc}</div>
+                        <button class="shop-item-button" ${!canBuy || !hasEnoughMoney ? 'disabled' : ''}>
+                            ${!canBuy ? 'Макс. уровень' : !hasEnoughMoney ? 'Недостаточно' : 'Купить'}
+                        </button>
+                    `;
+
+                    const buyButton = shopItem.querySelector('.shop-item-button');
+
+                    // Обновляем стиль кнопки в зависимости от доступности
+                    if (!canBuy) {
+                        buyButton.style.opacity = '0.6';
+                        buyButton.style.cursor = 'not-allowed';
+                    } else if (!hasEnoughMoney) {
+                        buyButton.style.opacity = '0.7';
+                        buyButton.style.cursor = 'not-allowed';
+                    } else {
+                        buyButton.style.opacity = '1';
+                        buyButton.style.cursor = 'pointer';
+                    }
+
+                    if (canBuy && hasEnoughMoney) {
+                        buyButton.addEventListener('click', () => {
+                            buyUpgrade(upgrade, price, level);
+                        });
+                    }
+
+                    shopItems.appendChild(shopItem);
+                });
+        }
+
+        function updateShopButtons() {
+            const shopItems = document.querySelectorAll('.shop-item');
+
+            shopItems.forEach(shopItem => {
+                const priceElement = shopItem.querySelector('.shop-item-price');
+                const buyButton = shopItem.querySelector('.shop-item-button');
+
+                if (priceElement && buyButton) {
+                    // Получаем цену из текста (убираем форматирование)
+                    const priceText = priceElement.textContent;
+                    let price = 0;
+
+                    if (priceText.includes('M')) {
+                        price = parseFloat(priceText.replace('M', '')) * 1000000;
+                    } else if (priceText.includes('K')) {
+                        price = parseFloat(priceText.replace('K', '')) * 1000;
+                    } else {
+                        price = parseInt(priceText.replace(/,/g, ''));
+                    }
+
+                    // Проверяем, достаточно ли денег
+                    const hasEnoughMoney = count >= price;
+                    const isMaxLevel = buyButton.textContent === 'Макс. уровень';
+
+                    if (!isMaxLevel) {
+                        if (hasEnoughMoney) {
+                            buyButton.disabled = false;
+                            buyButton.textContent = 'Купить';
+                            buyButton.style.opacity = '1';
+                            buyButton.style.cursor = 'pointer';
+                        } else {
+                            buyButton.disabled = true;
+                            buyButton.textContent = 'Недостаточно';
+                            buyButton.style.opacity = '0.7';
+                            buyButton.style.cursor = 'not-allowed';
+                        }
+                    }
+                }
+            });
+        }
+
+        function buyUpgrade(upgrade, price, currentLevel) {
+            if (count >= price && currentLevel < upgrade.maxLevel) {
+                // Вычитаем стоимость
+                count -= price;
+
+                // Применяем эффект улучшения
+                upgrade.effect();
+                
+                // Обновляем уровень улучшения
+                purchasedUpgrades[upgrade.id] = currentLevel + 1;
+
+                // Воспроизводим звук
+                playSound(upgradeSound);
+
+                // Показываем сообщение
+                messageElement.textContent = `Улучшение "${upgrade.name}" куплено!`;
+                setTimeout(() => {
+                    messageElement.textContent = '';
+                }, 2000);
+
+                // Обновляем интерфейс и магазин
+                updateUI();
+                renderShopItems(upgrade.category); // Перерисовываем весь магазин
+
+                // Проверяем достижения
+                checkAchievements();
+
+                // Сохраняем игру
+                saveGame();
+            }
+        }
+
+        function calculatePrice(basePrice, level) {
+            return Math.floor(basePrice * Math.pow(1.5, level));
+        }
+
+        function unlockTheme(theme) {
+            if (!unlockedThemes.includes(theme)) {
+                unlockedThemes.push(theme);
+                showNotification('Тема разблокирована!', `Тема "${theme}" теперь доступна для использования`);
+                playSound(upgradeSound);
+                saveGame();
+            }
+        }
+
+        // ===== ВИЗУАЛЬНЫЕ ЭФФЕКТЫ =====
+        function createParticles(amount) {
+            for (let i = 0; i < amount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Случайный размер и позиция
+                const size = Math.random() * 5 + 2;
+                const posX = Math.random() * clickButton.offsetWidth;
+                const posY = Math.random() * clickButton.offsetHeight;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Позиционируем относительно кнопки
+                const rect = clickButton.getBoundingClientRect();
+                particle.style.left = `${rect.left + posX}px`;
+                particle.style.top = `${rect.top + posY}px`;
+                
+                // Случайный цвет
+                const colors = ['#ff6b6b', '#ff8e8e', '#ffeb3b', '#4ecdc4', '#6a11cb'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                document.body.appendChild(particle);
+                
+                // Анимация
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 50 + 30;
+                const moveX = Math.cos(angle) * speed;
+                const moveY = Math.sin(angle) * speed;
+                
+                particle.animate([
+                    { transform: `translate(0, 0)`, opacity: 1 },
+                    { transform: `translate(${moveX}px, ${moveY}px)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 1000 + 500,
+                    easing: 'ease-out'
+                }).onfinish = () => {
+                    particle.remove();
+                };
+            }
+        }
+
+        function createFloatingText(text) {
+            const floatingText = document.createElement('div');
+            floatingText.className = 'floating';
+            floatingText.textContent = text;
+            floatingText.style.color = '#ffeb3b';
+            
+            // Позиционируем относительно кнопки
+            const rect = clickButton.getBoundingClientRect();
+            floatingText.style.left = `${rect.left + clickButton.offsetWidth / 2}px`;
+            floatingText.style.top = `${rect.top + clickButton.offsetHeight / 2}px`;
+            
+            document.body.appendChild(floatingText);
+            
+            // Удаляем после анимации
+            setTimeout(() => {
+                floatingText.remove();
+            }, 3000);
+        }
+
+        function showRandomMessage() {
+            if (Math.random() < 0.3) { // 30% шанс показать сообщение
+                const message = messages[Math.floor(Math.random() * messages.length)];
+                messageElement.textContent = message;
+                
+                // Анимация появления
+                messageElement.style.opacity = '0';
+                messageElement.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    messageElement.style.opacity = '1';
+                    messageElement.style.transform = 'translateY(0)';
+                    messageElement.style.transition = 'all 0.3s ease';
+                }, 10);
+                
+                // Скрываем через 2 секунды
+                setTimeout(() => {
+                    messageElement.style.opacity = '0';
+                    messageElement.style.transform = 'translateY(-20px)';
+                    
+                    setTimeout(() => {
+                        messageElement.textContent = '';
+                        messageElement.style.opacity = '';
+                        messageElement.style.transform = '';
+                        messageElement.style.transition = '';
+                    }, 300);
+                }, 2000);
+            }
+        }
+
+        // ===== УПРАВЛЕНИЕ ЗВУКОМ =====
+        function playSound(soundElement) {
+            if (soundActivated && sfxEnabled) {
+                soundElement.currentTime = 0;
+                soundElement.play().catch(e => console.log("Audio play error:", e));
+            }
+        }
+
+        function activateSound() {
+            soundActivated = true;
+            soundActivator.innerHTML = '<i class="fas fa-volume-up"></i>';
+            
+            // Пытаемся воспроизвести фоновую музыку
+            backgroundMusic.volume = musicVolume;
+            backgroundMusic.muted = !musicEnabled;
+            
+            backgroundMusic.play().catch(e => {
+                console.log("Background music play error:", e);
+            });
+            
+            // Настройки громкости для эффектов
+            clickSound.volume = sfxVolume;
+            upgradeSound.volume = sfxVolume;
+            achievementSound.volume = sfxVolume;
+            errorSound.volume = sfxVolume;
+            
+            clickSound.muted = !sfxEnabled;
+            upgradeSound.muted = !sfxEnabled;
+            achievementSound.muted = !sfxEnabled;
+            errorSound.muted = !sfxEnabled;
+            
+            // Сохраняем состояние
+            saveGame();
+        }
+
+        // ===== УПРАВЛЕНИЕ СОХРАНЕНИЯМИ =====
+        function saveGame() {
+            const saveData = {
+                count,
+                totalClicks,
+                maxCPS,
+                clickPower,
+                multiplier,
+                autoClickerLevel,
+                musicVolume,
+                sfxVolume,
+                musicEnabled,
+                sfxEnabled,
+                soundActivated,
+                purchasedUpgrades,
+                unlockedThemes,
+                achievements: achievements.map(a => ({ id: a.id, unlocked: a.unlocked })),
+                currentTheme: document.body.className
+            };
+            
+            localStorage.setItem('agnia27_save', JSON.stringify(saveData));
+        }
+
+        function loadGame() {
+            const saveData = localStorage.getItem('agnia27_save');
+            
+            if (saveData) {
+                try {
+                    const data = JSON.parse(saveData);
+                    
+                    count = data.count || 0;
+                    totalClicks = data.totalClicks || 0;
+                    maxCPS = data.maxCPS || 0;
+                    clickPower = data.clickPower || 1;
+                    multiplier = data.multiplier || 1;
+                    autoClickerLevel = data.autoClickerLevel || 0;
+                    musicVolume = data.musicVolume || 0.5;
+                    sfxVolume = data.sfxVolume || 0.7;
+                    musicEnabled = data.musicEnabled !== undefined ? data.musicEnabled : true;
+                    sfxEnabled = data.sfxEnabled !== undefined ? data.sfxEnabled : true;
+                    soundActivated = data.soundActivated || false;
+                    purchasedUpgrades = data.purchasedUpgrades || {};
+                    unlockedThemes = data.unlockedThemes || ['default'];
+                    
+                    // Восстанавливаем достижения
+                    if (data.achievements) {
+                        data.achievements.forEach(savedAchievement => {
+                            const achievement = achievements.find(a => a.id === savedAchievement.id);
+                            if (achievement) {
+                                achievement.unlocked = savedAchievement.unlocked;
+                            }
+                        });
+                    }
+                    
+                    // Восстанавливаем тему
+                    if (data.currentTheme) {
+                        document.body.className = data.currentTheme;
+                    }
+                    
+                    // Восстанавливаем состояние звука
+                    if (soundActivated) {
+                        soundActivator.innerHTML = '<i class="fas fa-volume-up"></i>';
+                        backgroundMusic.volume = musicVolume;
+                        backgroundMusic.muted = !musicEnabled;
+                        
+                        if (musicEnabled) {
+                            backgroundMusic.play().catch(e => console.log("Background music play error:", e));
+                        }
+                    } else {
+                        soundActivator.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                    }
+                    
+                    // Обновляем слайдеры
+                    musicVolumeSlider.value = musicVolume * 100;
+                    musicVolumeValue.textContent = `${musicVolumeSlider.value}%`;
+                    sfxVolumeSlider.value = sfxVolume * 100;
+                    sfxVolumeValue.textContent = `${sfxVolumeSlider.value}%`;
+                    
+                    toggleMusicBtn.textContent = musicEnabled ? 'Выключить музыку' : 'Включить музыку';
+                    toggleSfxBtn.textContent = sfxEnabled ? 'Выключить эффекты' : 'Включить эффекты';
+                    
+                } catch (e) {
+                    console.error('Error loading save data:', e);
+                }
+            }
+        }
+
+        function exportSave() {
+            const saveData = localStorage.getItem('agnia27_save');
+            const blob = new Blob([saveData], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'agnia27_save.json';
+            a.click();
+            
+            URL.revokeObjectURL(url);
+        }
+
+        function importSave() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = (event) => {
+                        try {
+                            const saveData = JSON.parse(event.target.result);
+                            localStorage.setItem('agnia27_save', JSON.stringify(saveData));
+                            location.reload();
+                        } catch (error) {
+                            showNotification('Ошибка', 'Неверный формат файла сохранения');
+                            playSound(errorSound);
+                        }
+                    };
+                    
+                    reader.readAsText(file);
+                }
+            };
+            
+            input.click();
+        }
+
+        function resetGame() {
+            if (confirm('Вы уверены, что хотите сбросить весь прогресс? Это действие нельзя отменить.')) {
+                localStorage.removeItem('agnia27_save');
+                location.reload();
+            }
+        }
+
+        // ===== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ =====
+        function updateUI() {
+            counterElement.textContent = formatNumber(count);
+            totalClicksElement.textContent = formatNumber(totalClicks);
+
+            // Обновляем прогресс бар (для следующего уровня)
+            const nextAchievement = achievements.filter(a => !a.unlocked && a.count).sort((a, b) => a.count - b.count)[0];
+            if (nextAchievement) {
+                const progress = (count / nextAchievement.count) * 100;
+                progressElement.style.width = `${Math.min(progress, 100)}%`;
+            }
+
+            // Обновляем кнопки магазина, если магазин открыт
+            if (shopModal.classList.contains('active')) {
+                updateShopButtons();
+            }
+        }
+
+        function formatNumber(num) {
+            if (num >= 1000000) {
+                return (num / 1000000).toFixed(1) + 'M';
+            } else if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'K';
+            }
+            return Math.floor(num);
+        }
+
+        function toggleModal(modal) {
+            modal.classList.toggle('active');
+        }
+
+        function showNotification(title, text) {
+            notificationTitle.textContent = title;
+            notificationText.textContent = text;
+            purchaseNotification.classList.add('show');
+            
+            setTimeout(() => {
+                purchaseNotification.classList.remove('show');
+            }, 3000);
+        }
+
+        // ===== ЗАПУСК ИГРЫ =====
+        window.addEventListener('load', initGame);
+    </script>
+</body>
+</html>
